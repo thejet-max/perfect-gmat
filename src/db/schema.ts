@@ -30,6 +30,10 @@ export class PerfectGmatDB extends Dexie {
       examScores: 'id, date, examNumber',
       settings: 'id',
     })
+    // v2: cards needed a createdAt index to list them newest-first.
+    this.version(2).stores({
+      cards: 'id, deck, sourceAttemptId, createdAt',
+    })
   }
 }
 

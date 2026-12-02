@@ -36,10 +36,21 @@ export function Learn() {
 
   return (
     <div className="px-4 pt-6">
-      <h1 className="text-2xl font-bold">Perfect GMAT</h1>
-      <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-        {units.filter((u) => isReady(u)).length} of {units.length} units ready
-      </p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Perfect GMAT</h1>
+          <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+            {units.filter((u) => isReady(u)).length} of {units.length} units ready
+          </p>
+        </div>
+        <Link
+          to="/drill"
+          className="shrink-0 rounded-full border border-neutral-300 px-3 text-xs font-medium text-neutral-600 dark:border-neutral-700 dark:text-neutral-400"
+          style={{ minHeight: 44, display: 'flex', alignItems: 'center' }}
+        >
+          Drill
+        </Link>
+      </div>
 
       <ul className="mt-5 flex flex-col gap-2">
         {units.map((unit) => {

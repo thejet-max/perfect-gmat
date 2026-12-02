@@ -33,3 +33,20 @@ export function getSections(): string[] {
 export function getQuestion(unitId: string, questionId: string): Question | undefined {
   return getUnit(unitId)?.questions?.find((q) => q.id === questionId)
 }
+
+// Minimal, section-level fallback for logging a question under a unit whose
+// content isn't authored yet (no questions to read a `type` off of). Once a
+// unit is ready, its own first question's `type` is used instead — this
+// never overrides real content.
+const SECTION_TYPE_FALLBACK: Record<string, string> = {
+  Quant: 'Problem Solving',
+  Verbal: 'Critical Reasoning',
+  'Data Insights': 'Data Sufficiency',
+}
+
+export function inferQuestionType(unit: Unit | undefined, section: string): string {
+  if (unit?.questions && unit.questions.length > 0) {
+    return unit.questions[0].type
+  }
+  return SECTION_TYPE_FALLBACK[section] ?? section
+}

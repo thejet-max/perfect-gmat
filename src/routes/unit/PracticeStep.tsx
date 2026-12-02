@@ -4,6 +4,13 @@ import type { ReadyUnit } from '../../content/types'
 import { getNextUnit } from '../../content/curriculum'
 import { checkAndApplyMastery, recordPracticeAttempt, type MasteryCheckResult } from '../../lib/practice'
 import { startSession, endSession } from '../../lib/sessions'
+import {
+  getPracticeProgress,
+  setPracticeProgress,
+  clearPracticeProgress,
+  type PassMode,
+  type PassAnswer,
+} from '../../lib/practiceProgress'
 import { QuestionCard } from '../../components/QuestionCard'
 
 interface Props {
@@ -12,27 +19,36 @@ interface Props {
   onRereadLesson: () => void
 }
 
-type PassMode = 'full' | 'retry'
-interface PassAnswer {
-  questionId: string
-  right: boolean
-}
-
 export function PracticeStep({ unit, locked, onRereadLesson }: Props) {
   const navigate = useNavigate()
   const questions = unit.questions
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions])
   const nextUnit = useMemo(() => getNextUnit(unit.id), [unit.id])
 
-  const [passMode, setPassMode] = useState<PassMode>('full')
-  const [questionIds, setQuestionIds] = useState<string[]>(() => questions.map((q) => q.id))
-  const [index, setIndex] = useState(0)
+  // Resume an in-progress pass (which questions, how far in) if one was left
+  // mid-way — leaving to re-read the lesson, or just closing the app,
+  // shouldn't send you back to question 1. Only "Restart unit" clears this.
+  const resumed = useMemo(() => getPracticeProgress(unit.id), [unit.id])
+
+  const [passMode, setPassMode] = useState<PassMode>(resumed?.passMode ?? 'full')
+  const [questionIds, setQuestionIds] = useState<string[]>(
+    () => resumed?.questionIds ?? questions.map((q) => q.id),
+  )
+  const [index, setIndex] = useState(resumed?.index ?? 0)
   const [selected, setSelected] = useState<string | null>(null)
   const [checked, setChecked] = useState(false)
   const [sessionId, setSessionId] = useState<string | null>(null)
-  const [passResults, setPassResults] = useState<PassAnswer[]>([])
+  const [passResults, setPassResults] = useState<PassAnswer[]>(resumed?.passResults ?? [])
   const [finalResult, setFinalResult] = useState<MasteryCheckResult | null>(null)
   const questionStartRef = useRef<number>(Date.now())
+
+  // Persists the in-progress pass on every change so it survives navigating
+  // away and back. Cleared once the pass is finished (see handleNext) or the
+  // unit is restarted (see lib/unitProgress.ts's restartUnit).
+  useEffect(() => {
+    if (locked) return
+    setPracticeProgress(unit.id, { passMode, questionIds, index, passResults })
+  }, [unit.id, locked, passMode, questionIds, index, passResults])
 
   // Tracks whichever session is currently "live" so a true unmount can close
   // it. A session still being created when cleanup fires gets closed the
@@ -216,6 +232,7 @@ export function PracticeStep({ unit, locked, onRereadLesson }: Props) {
     }
     if (sessionId) await endSession(sessionId)
     const mastery = await checkAndApplyMastery(unit.id)
+    clearPracticeProgress(unit.id)
     setFinalResult(mastery)
   }
 

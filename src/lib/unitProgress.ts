@@ -3,6 +3,7 @@ import { getUnits } from '../content/curriculum'
 import { computeUnitStatuses } from '../logic/progress'
 import type { UnitProgress } from '../db/types'
 import { nowIso } from './time'
+import { clearPracticeProgress } from './practiceProgress'
 
 export async function getMasteredUnitIds(): Promise<Set<string>> {
   // masteredAt is the source of truth; `status` is a cached field derived
@@ -80,6 +81,7 @@ export async function markLessonDone(unitId: string): Promise<void> {
  * NOT re-lock any unit already opened/mastered downstream of it.
  */
 export async function restartUnit(unitId: string): Promise<void> {
+  clearPracticeProgress(unitId)
   await db.transaction('rw', [db.attempts, db.reviewItems, db.unitProgress], async () => {
     const attemptIds = await db.attempts.where('unitId').equals(unitId).primaryKeys()
     if (attemptIds.length > 0) {

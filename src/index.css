@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  /* Respect the iPhone's safe areas (notch / home indicator) when the app runs full-screen. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Prose styling for lesson Markdown, incl. sideways-scrolling tables (GFM). */
+.lesson-prose h2 {
+  @apply mt-6 mb-2 text-lg font-semibold;
+}
+.lesson-prose h3 {
+  @apply mt-4 mb-1 text-base font-semibold;
+}
+.lesson-prose p {
+  @apply my-2 leading-relaxed;
+}
+.lesson-prose ul {
+  @apply my-2 list-disc pl-5;
+}
+.lesson-prose ol {
+  @apply my-2 list-decimal pl-5;
+}
+.lesson-prose li {
+  @apply my-1;
+}
+.lesson-prose strong {
+  @apply font-semibold;
+}
+.lesson-prose code {
+  @apply rounded bg-neutral-100 px-1 py-0.5 text-[0.9em] dark:bg-neutral-800;
+}
+.lesson-prose .table-scroll {
+  @apply my-3 overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800;
+}
+.lesson-prose table {
+  @apply w-full min-w-max border-collapse text-sm;
+}
+.lesson-prose th,
+.lesson-prose td {
+  @apply border border-neutral-200 px-3 py-2 text-left whitespace-nowrap dark:border-neutral-800;
+}
+.lesson-prose th {
+  @apply bg-neutral-50 font-semibold dark:bg-neutral-900;
+}

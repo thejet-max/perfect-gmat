@@ -1,0 +1,1321 @@
+{
+  "schemaVersion": 1,
+  "title": "Perfect GMAT curriculum",
+  "source": "Perfect GMAT (original, unofficial)",
+  "generated": "2026-12-01",
+  "masteryRule": {
+    "firstTryCorrect": 8,
+    "outOf": 10,
+    "text": "Mastered when you get at least 8 of the unit's 10 practice questions right on the first try. Below that, reread the lesson; your misses go into the review queue. When a unit has more than 10 questions, the rule becomes 85% on your most recent 20 first tries."
+  },
+  "dsChoices": [
+    {
+      "id": "A",
+      "text": "Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient."
+    },
+    {
+      "id": "B",
+      "text": "Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient."
+    },
+    {
+      "id": "C",
+      "text": "BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient."
+    },
+    {
+      "id": "D",
+      "text": "EACH statement ALONE is sufficient."
+    },
+    {
+      "id": "E",
+      "text": "Statements (1) and (2) TOGETHER are not sufficient."
+    }
+  ],
+  "units": [
+    {
+      "id": "Q1",
+      "order": 1,
+      "section": "Quant",
+      "title": "Arithmetic & Fractions",
+      "goal": "Fraction, decimal and percent fluency without a calculator; comparing and estimating fast",
+      "status": "ready",
+      "lesson": "## Why this unit comes first\n\nQuant has no calculator. Every Quant question, and every Data Sufficiency question later, runs through fraction, decimal and percent arithmetic. At a 90-level pace (about 2 minutes a question), slow arithmetic costs you the time you need for the hard reasoning.\n\n## 1. Fractions: the four operations\n\n- **Add / subtract:** common denominator first. 2/3 + 1/4 = 8/12 + 3/12 = 11/12.\n- **Multiply:** cancel *before* you multiply. (14/15) × (5/21) → cancel 14 with 21 (÷7) and 5 with 15 (÷5) → (2/3) × (1/3) = 2/9.\n- **Divide:** multiply by the reciprocal. (3/4) ÷ (9/8) = (3/4) × (8/9) = 2/3.\n- **Complex fractions:** simplify the top and the bottom separately, then divide.\n\n## 2. Memorize these equivalents\n\n| Fraction | Decimal | Percent |\n| --- | --- | --- |\n| 1/2 | 0.5 | 50% |\n| 1/3, 2/3 | 0.333, 0.667 | 33.3%, 66.7% |\n| 1/4, 3/4 | 0.25, 0.75 | 25%, 75% |\n| 1/5 | 0.2 | 20% |\n| 1/6, 5/6 | 0.167, 0.833 | 16.7%, 83.3% |\n| 1/8, 3/8, 5/8, 7/8 | 0.125, 0.375, 0.625, 0.875 | 12.5% ... 87.5% |\n| 1/9 | 0.111 | 11.1% |\n| 1/12 | 0.0833 | 8.3% |\n| 1/16 | 0.0625 | 6.25% |\n| 1/20, 1/25 | 0.05, 0.04 | 5%, 4% |\n\nKnowing these cold turns 37.5% of 64 into \"3/8 of 64 = 24\" in two seconds.\n\n## 3. Decimals: clear them\n\nMultiply the top and bottom by the same power of 10 so you are working with integers.\n\n(0.12 × 0.5) / 0.003 → multiply everything to integers: (12 × 5) / 3 × (10⁻³ / 10⁻³) = 60/3 = 20. Track the decimal places: the top has 2 + 1 = 3 places, the bottom has 3, so they cancel.\n\n## 4. Comparing fractions fast\n\n1. **Benchmark:** is each one above or below 1/2 (or 1)?\n2. **Cross-multiply** for two close fractions: 5/8 vs 7/11 → 5 × 11 = 55 vs 8 × 7 = 56, so 7/11 is bigger.\n3. **Complement:** for fractions near 1, compare the gap to 1. 15/19 = 1 − 4/19, and 4/19 ≈ 0.21, so 15/19 ≈ 0.79. A bigger gap means a smaller number.\n\n## 5. Estimate when the choices are far apart\n\nIf the answers are 0.15, 1.5, 15, 150, 1500, you only need the order of magnitude. Look at the answer spread *before* computing.\n\n## Traps to watch\n\n- Cancelling across addition: (3 + x)/3 is **not** 1 + x... it is 1 + x/3.\n- Mixing percents and percentage points.\n- Telescoping products like (1 − 1/2)(1 − 1/3)... look for cancellation, never multiply it out.",
+      "examples": [
+        {
+          "title": "Simplify a complex fraction",
+          "problem": "Simplify (3/4 − 2/3) ÷ (5/6 × 3/10).",
+          "steps": [
+            "Top: common denominator 12 → 9/12 − 8/12 = 1/12.",
+            "Bottom: cancel first. 5/6 × 3/10 → cancel 5 with 10 (÷5) and 3 with 6 (÷3) → 1/2 × 1/2 = 1/4.",
+            "Divide: (1/12) ÷ (1/4) = (1/12) × 4 = 1/3."
+          ],
+          "answer": "1/3"
+        },
+        {
+          "title": "Find the greatest of five close numbers",
+          "problem": "Which is greatest: 7/9, 0.76, 11/14, 79%, 15/19?",
+          "steps": [
+            "Convert the easy ones: 7/9 = 0.778, 0.76, 79% = 0.79.",
+            "Use complements for the rest: 11/14 = 1 − 3/14 ≈ 1 − 0.214 = 0.786; 15/19 = 1 − 4/19 ≈ 1 − 0.2105 = 0.7895.",
+            "Compare: 0.79 is greater than 0.7895, so 79% wins by a hair.",
+            "Lesson: when choices are this close, carry one more decimal place than feels necessary."
+          ],
+          "answer": "79%"
+        }
+      ],
+      "questions": [
+        {
+          "id": "Q1-01",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "easy",
+          "prompt": "2/3 + 3/4 − 5/6 = ?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "1/2"
+            },
+            {
+              "id": "B",
+              "text": "7/12"
+            },
+            {
+              "id": "C",
+              "text": "2/3"
+            },
+            {
+              "id": "D",
+              "text": "3/4"
+            },
+            {
+              "id": "E",
+              "text": "5/6"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Common denominator 12: 8/12 + 9/12 − 10/12 = 7/12."
+        },
+        {
+          "id": "Q1-02",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "easy",
+          "prompt": "Which fraction is equal to 0.375?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "3/16"
+            },
+            {
+              "id": "B",
+              "text": "7/20"
+            },
+            {
+              "id": "C",
+              "text": "3/8"
+            },
+            {
+              "id": "D",
+              "text": "3/5"
+            },
+            {
+              "id": "E",
+              "text": "5/8"
+            }
+          ],
+          "answer": "C",
+          "explanation": "From the table: 1/8 = 0.125, so 3/8 = 0.375."
+        },
+        {
+          "id": "Q1-03",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "easy",
+          "prompt": "(0.2 × 0.03) / 0.0006 = ?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "0.01"
+            },
+            {
+              "id": "B",
+              "text": "0.1"
+            },
+            {
+              "id": "C",
+              "text": "1"
+            },
+            {
+              "id": "D",
+              "text": "10"
+            },
+            {
+              "id": "E",
+              "text": "100"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Top: 0.2 × 0.03 = 0.006. Then 0.006 / 0.0006 = 10 (move both decimals 4 places: 60 / 6)."
+        },
+        {
+          "id": "Q1-04",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "easy",
+          "prompt": "What is 1/8 of 2/5 of 240?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "12"
+            },
+            {
+              "id": "B",
+              "text": "15"
+            },
+            {
+              "id": "C",
+              "text": "16"
+            },
+            {
+              "id": "D",
+              "text": "20"
+            },
+            {
+              "id": "E",
+              "text": "24"
+            }
+          ],
+          "answer": "A",
+          "explanation": "2/5 of 240 = 96. 1/8 of 96 = 12. Or in one step: 240 × 2/40 = 240/20 = 12."
+        },
+        {
+          "id": "Q1-05",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "medium",
+          "prompt": "If 1/x = 1/3 + 1/6, what is x?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "1/3"
+            },
+            {
+              "id": "B",
+              "text": "1/2"
+            },
+            {
+              "id": "C",
+              "text": "1"
+            },
+            {
+              "id": "D",
+              "text": "2"
+            },
+            {
+              "id": "E",
+              "text": "9"
+            }
+          ],
+          "answer": "D",
+          "explanation": "1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2. So 1/x = 1/2 and x = 2. Trap: adding denominators gives 9."
+        },
+        {
+          "id": "Q1-06",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "medium",
+          "prompt": "Which of the following is least?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "5/8"
+            },
+            {
+              "id": "B",
+              "text": "0.62"
+            },
+            {
+              "id": "C",
+              "text": "7/11"
+            },
+            {
+              "id": "D",
+              "text": "3/5"
+            },
+            {
+              "id": "E",
+              "text": "8/13"
+            }
+          ],
+          "answer": "D",
+          "explanation": "5/8 = 0.625, 7/11 ≈ 0.636, 3/5 = 0.6, 8/13 ≈ 0.615. 3/5 is the only one below 0.61."
+        },
+        {
+          "id": "Q1-07",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "medium",
+          "prompt": "(1 − 1/2)(1 − 1/3)(1 − 1/4) × ... × (1 − 1/20) = ?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "1/40"
+            },
+            {
+              "id": "B",
+              "text": "1/21"
+            },
+            {
+              "id": "C",
+              "text": "1/20"
+            },
+            {
+              "id": "D",
+              "text": "1/19"
+            },
+            {
+              "id": "E",
+              "text": "19/20"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Each factor is (n − 1)/n: 1/2 × 2/3 × 3/4 × ... × 19/20. Every numerator cancels the previous denominator, leaving 1/20."
+        },
+        {
+          "id": "Q1-08",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "medium",
+          "prompt": "A recipe uses 2 1/4 cups of flour to make 18 cookies. At the same rate, how many cups of flour are needed for 30 cookies?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "3 3/4"
+            },
+            {
+              "id": "B",
+              "text": "4"
+            },
+            {
+              "id": "C",
+              "text": "4 1/4"
+            },
+            {
+              "id": "D",
+              "text": "4 1/2"
+            },
+            {
+              "id": "E",
+              "text": "5"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Flour per cookie = (9/4) / 18 = 1/8 cup. 30 × 1/8 = 30/8 = 3 3/4."
+        },
+        {
+          "id": "Q1-09",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "hard",
+          "prompt": "[(1/2 + 1/3) ÷ (1/2 − 1/3)] − [(1/4 + 1/5) ÷ (1/4 − 1/5)] = ?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "−4"
+            },
+            {
+              "id": "B",
+              "text": "−1"
+            },
+            {
+              "id": "C",
+              "text": "0"
+            },
+            {
+              "id": "D",
+              "text": "1"
+            },
+            {
+              "id": "E",
+              "text": "4"
+            }
+          ],
+          "answer": "A",
+          "explanation": "First bracket: (5/6) ÷ (1/6) = 5. Second: (9/20) ÷ (1/20) = 9. 5 − 9 = −4."
+        },
+        {
+          "id": "Q1-10",
+          "unitId": "Q1",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "arithmetic & fractions",
+          "difficulty": "hard",
+          "prompt": "Which of the following lies between 3/7 and 4/9?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "2/5"
+            },
+            {
+              "id": "B",
+              "text": "5/12"
+            },
+            {
+              "id": "C",
+              "text": "9/20"
+            },
+            {
+              "id": "D",
+              "text": "1/2"
+            },
+            {
+              "id": "E",
+              "text": "7/16"
+            }
+          ],
+          "answer": "E",
+          "explanation": "3/7 ≈ 0.4286 and 4/9 ≈ 0.4444. 7/16 = 0.4375 is between them. 2/5 = 0.4 and 5/12 ≈ 0.417 are too small; 9/20 = 0.45 and 1/2 are too big."
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "order": 2,
+      "section": "Verbal",
+      "title": "Argument Structure",
+      "goal": "Find the conclusion, premises and the gap in any Critical Reasoning argument",
+      "status": "ready",
+      "lesson": "## Why this unit comes first\n\nEvery Critical Reasoning question (assumption, strengthen, weaken, evaluate, flaw) is about one thing: **the gap between the premises and the conclusion.** If you can't find the conclusion and the gap in 30 seconds, every other CR skill is built on sand.\n\n## 1. The parts of an argument\n\n- **Conclusion:** the claim the author wants you to accept. Ask: *what is the author trying to convince me of?*\n- **Premises:** the reasons offered for it. Treat them as true; the GMAT almost never wants you to attack a premise.\n- **Background:** context that is neither a reason nor the point.\n- **Counterpoint:** a view the author mentions in order to reject it (\"Some argue... However...\").\n- **Intermediate conclusion:** a claim supported by a premise that in turn supports the main conclusion.\n\n## 2. Indicator words\n\n| Signals a conclusion | Signals a premise | Signals a counterpoint |\n| --- | --- | --- |\n| therefore, thus, so, hence, consequently, clearly, should, must | because, since, given that, for, after all, as shown by | some argue, critics claim, it is often said, however, but, yet |\n\nWords help, but they can mislead. Use the **\"therefore test\":** put the two candidate claims in each order with \"therefore\" between them. The order that makes sense tells you which is the conclusion.\n\n## 3. Find the gap\n\nThe gap is what the conclusion needs that the premises don't supply. Five patterns cover most GMAT gaps:\n\n1. **Correlation → causation.** Two things occur together, so one must cause the other. Missing: other causes, reverse causation, coincidence.\n2. **Sample → population.** A survey of some group tells us about everyone. Missing: is the sample representative?\n3. **Plan → success.** A plan will achieve its goal. Missing: will it work, and will nothing offset it?\n4. **Numbers vs. rates.** \"More thefts\" is used to conclude \"higher risk.\" Missing: the size of each base.\n5. **Term shift.** The premises talk about one thing and the conclusion about a slightly different one (sales vs. profits, popular vs. good).\n\n## 4. Your routine for every CR question\n\n1. Read the question stem first, so you know your task.\n2. Read the argument and **say the conclusion in your own words.**\n3. **Name the gap** before looking at the answers.\n4. Then go to the choices and eliminate anything that doesn't touch the gap.\n\n## Traps to watch\n\n- Picking a premise because it's the most specific sentence. The conclusion is the *point*, not the most detailed sentence.\n- Picking an answer that overstates the conclusion (\"is false\" when the author only said \"is unwarranted\").\n- Mistaking a counterpoint for the author's view.",
+      "examples": [
+        {
+          "title": "A conclusion hiding in the middle",
+          "problem": "\"Cutting the library's weekend hours would save the city about $90,000 a year. But the cut would be a mistake, since weekends are the only time many working parents can bring their children. The council should look for savings elsewhere.\" What is the main conclusion?",
+          "steps": [
+            "Sentence 1 is a fact about savings: a counterpoint, the reason someone might support the cut.",
+            "Sentence 2 says the cut would be a mistake and gives a reason (\"since...\"). The claim \"the cut would be a mistake\" is supported by that reason.",
+            "Sentence 3, \"the council should look for savings elsewhere,\" follows from the cut being a mistake.",
+            "Therefore test: \"The cut would be a mistake, therefore the council should look elsewhere\" makes sense; the reverse doesn't.",
+            "Main conclusion: the council should look for savings elsewhere. \"The cut would be a mistake\" is an intermediate conclusion."
+          ],
+          "answer": "The council should look for savings elsewhere than the library's weekend hours."
+        },
+        {
+          "title": "Name the gap before reading choices",
+          "problem": "\"Since Lena started using the Focus app, she has finished her weekly reports a day earlier on average. So the app has made her more productive.\" What is the gap?",
+          "steps": [
+            "Conclusion: the app made Lena more productive.",
+            "Premise: since she started the app, reports are done a day earlier.",
+            "Pattern: correlation → causation. Two things happened together; the argument assumes the app caused the change.",
+            "Gap: nothing else changed that could explain earlier reports, for example a lighter workload, or shorter reports."
+          ],
+          "answer": "It assumes the app, not some other change, caused the earlier reports."
+        }
+      ],
+      "questions": [
+        {
+          "id": "V1-01",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "easy",
+          "prompt": "\"The town should repave Main Street this summer rather than next year. Asphalt prices are expected to rise 12% by spring, and the street's potholes have already caused two minor accidents.\"\n\nWhich of the following most accurately expresses the main conclusion of the argument?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Asphalt prices are expected to rise by spring."
+            },
+            {
+              "id": "B",
+              "text": "Potholes on Main Street have caused accidents."
+            },
+            {
+              "id": "C",
+              "text": "The town should repave Main Street this summer instead of next year."
+            },
+            {
+              "id": "D",
+              "text": "Accidents on Main Street will increase if it is not repaved."
+            },
+            {
+              "id": "E",
+              "text": "Asphalt is the best material for repaving Main Street."
+            }
+          ],
+          "answer": "C",
+          "explanation": "The first sentence is the claim; the next sentence gives two reasons (rising prices, accidents). A and B are premises; D and E aren't stated."
+        },
+        {
+          "id": "V1-02",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "easy",
+          "prompt": "\"Ridgeway's new app has been downloaded two million times, but most users stop opening it within a week. So download counts are a poor measure of the app's success. After all, the company earns revenue only when users make in-app purchases, which happen mostly after a user's first month.\"\n\nWhich of the following most accurately expresses the main conclusion?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Ridgeway's app has been downloaded two million times."
+            },
+            {
+              "id": "B",
+              "text": "Download counts are a poor measure of the app's success."
+            },
+            {
+              "id": "C",
+              "text": "Most users stop opening the app within a week."
+            },
+            {
+              "id": "D",
+              "text": "Ridgeway earns revenue only from in-app purchases."
+            },
+            {
+              "id": "E",
+              "text": "Ridgeway's app is unlikely to earn a profit."
+            }
+          ],
+          "answer": "B",
+          "explanation": "\"So\" introduces the conclusion; \"After all\" introduces a supporting premise. E goes beyond what the argument claims."
+        },
+        {
+          "id": "V1-03",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "easy",
+          "prompt": "\"Because the Calder River has flooded three times in the past decade, the land beside it is likely to flood again. Therefore, the city should not approve the proposed housing development on that land.\"\n\nThe claim that the land beside the river is likely to flood again plays which role in the argument?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It is the main conclusion of the argument."
+            },
+            {
+              "id": "B",
+              "text": "It is a premise offered without any support."
+            },
+            {
+              "id": "C",
+              "text": "It is a view the argument rejects."
+            },
+            {
+              "id": "D",
+              "text": "It is an intermediate conclusion that supports the main conclusion."
+            },
+            {
+              "id": "E",
+              "text": "It is background information unrelated to the conclusion."
+            }
+          ],
+          "answer": "D",
+          "explanation": "It is supported by the flood history (\"Because...\") and in turn supports \"the city should not approve\" (\"Therefore\"). That's an intermediate conclusion."
+        },
+        {
+          "id": "V1-04",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "medium",
+          "prompt": "\"Students who eat breakfast score higher on morning exams than students who skip breakfast. Clearly, eating breakfast improves exam performance.\"\n\nThe reasoning in the argument is most vulnerable to which criticism?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It relies on a survey of too few students."
+            },
+            {
+              "id": "B",
+              "text": "It assumes that all students eat the same breakfast."
+            },
+            {
+              "id": "C",
+              "text": "It fails to explain why some students skip breakfast."
+            },
+            {
+              "id": "D",
+              "text": "It does not specify how much higher the scores were."
+            },
+            {
+              "id": "E",
+              "text": "It assumes that breakfast, rather than some other difference between the two groups, explains the higher scores."
+            }
+          ],
+          "answer": "E",
+          "explanation": "Correlation → causation. Students who eat breakfast may differ in sleep, routines or home support. A invents a sample-size problem the argument doesn't show."
+        },
+        {
+          "id": "V1-05",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "medium",
+          "prompt": "\"Of 200 shoppers surveyed at the organic food store in Riverside Mall, 85% said they would pay more for organic produce. Thus, most shoppers in the region would pay more for organic produce.\"\n\nWhich of the following identifies the gap in the argument?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Shoppers at an organic food store may not be representative of shoppers in the region."
+            },
+            {
+              "id": "B",
+              "text": "Two hundred is too large a sample for a regional survey."
+            },
+            {
+              "id": "C",
+              "text": "Shoppers may pay more for organic produce than they say they would."
+            },
+            {
+              "id": "D",
+              "text": "The survey did not ask about non-organic produce."
+            },
+            {
+              "id": "E",
+              "text": "Organic produce may become cheaper in the future."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Sample → population. People already shopping at an organic store are far more likely than average to pay extra for organic food."
+        },
+        {
+          "id": "V1-06",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "medium",
+          "prompt": "\"Some critics claim that four-day school weeks hurt learning. But districts that switched to four-day weeks saw no decline in test scores, and teacher retention in those districts improved. Four-day school weeks therefore deserve wider adoption.\"\n\nThe claim that four-day school weeks hurt learning serves in the argument as",
+          "choices": [
+            {
+              "id": "A",
+              "text": "the main conclusion"
+            },
+            {
+              "id": "B",
+              "text": "a premise supporting the main conclusion"
+            },
+            {
+              "id": "C",
+              "text": "a position that the argument opposes"
+            },
+            {
+              "id": "D",
+              "text": "an intermediate conclusion"
+            },
+            {
+              "id": "E",
+              "text": "evidence that the argument concedes is accurate"
+            }
+          ],
+          "answer": "C",
+          "explanation": "\"Some critics claim... But...\" marks a counterpoint. The argument gives evidence against it and concludes the opposite."
+        },
+        {
+          "id": "V1-07",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "medium",
+          "prompt": "\"To cut its electricity costs, Brightline Office Supply will replace all of its lighting with LED fixtures, which use 60% less electricity than its current fixtures. Brightline therefore expects its total electricity use to fall by 60%.\"\n\nThe expectation is most clearly based on which unstated assumption?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "LED fixtures last longer than Brightline's current fixtures."
+            },
+            {
+              "id": "B",
+              "text": "Lighting accounts for all, or nearly all, of Brightline's electricity use."
+            },
+            {
+              "id": "C",
+              "text": "Electricity prices will not rise."
+            },
+            {
+              "id": "D",
+              "text": "Brightline's competitors have not yet installed LED lighting."
+            },
+            {
+              "id": "E",
+              "text": "The cost of installing the new fixtures is less than one year of savings."
+            }
+          ],
+          "answer": "B",
+          "explanation": "A 60% cut in electricity used for lighting equals a 60% cut in total electricity use only if lighting is all of it. Term shift: lighting use → total use. C is about price, but the conclusion is about use."
+        },
+        {
+          "id": "V1-08",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "medium",
+          "prompt": "\"Midvale had 40 more car thefts this year than Eastport did. So a car parked in Midvale was at greater risk of being stolen this year than a car parked in Eastport.\"\n\nThe argument is flawed because it",
+          "choices": [
+            {
+              "id": "A",
+              "text": "relies on data from only one year"
+            },
+            {
+              "id": "B",
+              "text": "assumes that thefts were reported accurately in both cities"
+            },
+            {
+              "id": "C",
+              "text": "fails to consider that most stolen cars are recovered"
+            },
+            {
+              "id": "D",
+              "text": "ignores the possibility that Midvale has far more cars than Eastport"
+            },
+            {
+              "id": "E",
+              "text": "does not explain why car thefts occur"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Numbers vs. rates. Risk per car depends on how many cars each city has. 40 more thefts among many more cars could mean a lower rate."
+        },
+        {
+          "id": "V1-09",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "hard",
+          "prompt": "\"Many people believe that adding a lane to a congested highway will shorten commutes. Yet studies of highway expansions show that new lanes attract additional drivers until traffic returns to its former level. Funds intended for widening Route 9 would be better spent on expanding bus service.\"\n\nWhich of the following most accurately expresses the main conclusion?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Funds intended for widening Route 9 would be better spent on expanding bus service."
+            },
+            {
+              "id": "B",
+              "text": "Adding a lane to a congested highway does not shorten commutes."
+            },
+            {
+              "id": "C",
+              "text": "New lanes attract additional drivers."
+            },
+            {
+              "id": "D",
+              "text": "Many people hold mistaken beliefs about highway congestion."
+            },
+            {
+              "id": "E",
+              "text": "Bus service is the most effective way to shorten commutes."
+            }
+          ],
+          "answer": "A",
+          "explanation": "The study evidence rejects the common belief (an intermediate step, B), which supports the recommendation in the last sentence. E overstates it: the author says better than widening, not the most effective."
+        },
+        {
+          "id": "V1-10",
+          "unitId": "V1",
+          "section": "Verbal",
+          "type": "Critical Reasoning",
+          "topic": "CR: argument structure",
+          "difficulty": "hard",
+          "prompt": "\"Hartwell Electronics' profits rose last year even though its sales fell. Its new chief executive credits her decision to close unprofitable stores. However, last year the company also renegotiated its supplier contracts, cutting the cost of its products by 18%. So the executive's claim that the store closures produced the profit increase is unwarranted.\"\n\nWhich of the following most accurately expresses the main conclusion?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "The store closures did not contribute to Hartwell's profit increase."
+            },
+            {
+              "id": "B",
+              "text": "Renegotiating supplier contracts caused Hartwell's profit increase."
+            },
+            {
+              "id": "C",
+              "text": "Hartwell's sales fell last year."
+            },
+            {
+              "id": "D",
+              "text": "Hartwell should not have closed its unprofitable stores."
+            },
+            {
+              "id": "E",
+              "text": "The executive's claim that the store closures produced the profit increase is not justified by the evidence."
+            }
+          ],
+          "answer": "E",
+          "explanation": "The author only says the claim is unwarranted: another cause could explain the profits. A and B overstate it by claiming to know what did or didn't cause the increase. This exact-strength trap is common at the 90 level."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "order": 3,
+      "section": "Quant",
+      "title": "Divisibility, Factors & Primes",
+      "goal": "Prime factorization, factor counts, GCD/LCM, and 'must be divisible' reasoning",
+      "status": "ready",
+      "lesson": "## Why this unit matters\n\nNumber properties decide the hardest Quant and Data Sufficiency questions. They rarely need heavy computation; they need you to **think in prime factors.**\n\n## 1. Divisibility rules\n\n| Divisible by | Rule |\n| --- | --- |\n| 2 | Last digit even |\n| 3 | Digit sum divisible by 3 |\n| 4 | Last two digits divisible by 4 |\n| 5 | Last digit 0 or 5 |\n| 6 | Divisible by 2 and 3 |\n| 8 | Last three digits divisible by 8 |\n| 9 | Digit sum divisible by 9 |\n| 10 | Last digit 0 |\n\n## 2. Primes\n\nMemorize the primes under 50: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. Note that 1 is not prime and 2 is the only even prime.\n\nTo test whether a number up to 100 is prime, check divisibility by 2, 3, 5 and 7 only (any composite under 100 has a prime factor of 7 or less). Usual suspects that look prime but aren't: 51 = 3 × 17, 57 = 3 × 19, 87 = 3 × 29, 91 = 7 × 13.\n\n## 3. Prime factorization: the master key\n\nBreak any integer into primes with a factor tree: 360 = 2³ × 3² × 5.\n\n**Number of positive factors:** add 1 to each exponent and multiply. 360 → (3 + 1)(2 + 1)(1 + 1) = 24 factors.\n\n**Odd factors only:** ignore the 2s. 360 → (2 + 1)(1 + 1) = 6 odd factors.\n\n**Perfect squares** have every exponent even; **perfect cubes**, every exponent a multiple of 3.\n\n## 4. GCD and LCM\n\n- **GCD:** take each shared prime at its **lowest** power. 84 = 2² × 3 × 7 and 120 = 2³ × 3 × 5 → GCD = 2² × 3 = 12.\n- **LCM:** take every prime at its **highest** power → 2³ × 3 × 5 × 7 = 840.\n- For two numbers: **GCD × LCM = the product of the numbers.**\n\n## 5. \"Must be divisible\" reasoning\n\nIf n² is divisible by a prime power pᵏ, then n must contain p to at least the power k/2, rounded **up**. Example: n² divisible by 72 = 2³ × 3² → n needs 2² (since 3/2 rounds up to 2) and 3¹ → n is divisible by 12.\n\nSame idea for cubes: n³ divisible by 2³ × 3² × 5 → n needs 2¹, 3¹ (2/3 rounds up to 1), 5¹ → n divisible by 30.\n\n## 6. Factorials\n\nn! contains every integer from 1 to n as a factor. **Trailing zeros** of n! = how many 5s it contains: ⌊n/5⌋ + ⌊n/25⌋ + ... For 30!: 6 + 1 = 7.\n\n## 7. Counting multiples\n\nMultiples of k from 1 to N: ⌊N/k⌋. \"Divisible by a or b\": count both, then subtract those divisible by the LCM (they were counted twice).\n\n## Traps to watch\n\n- Calling 1 prime, or forgetting that 2 is prime.\n- Counting factors from a non-prime factorization (360 = 8 × 45 is not prime factors).\n- In \"must be divisible\" questions, forgetting to round the exponent up.",
+      "examples": [
+        {
+          "title": "Count the factors",
+          "problem": "How many positive factors does 720 have?",
+          "steps": [
+            "Factor: 720 = 72 × 10 = (2³ × 3²) × (2 × 5) = 2⁴ × 3² × 5¹.",
+            "Add 1 to each exponent: 5, 3, 2.",
+            "Multiply: 5 × 3 × 2 = 30."
+          ],
+          "answer": "30"
+        },
+        {
+          "title": "What must divide n?",
+          "problem": "If n is a positive integer and n² is divisible by 72, what is the largest positive integer that must divide n?",
+          "steps": [
+            "72 = 2³ × 3².",
+            "n² has each of n's exponents doubled. For n² to contain 2³, n needs at least 2² (2¹ would give only 2²). For 3², n needs 3¹.",
+            "So n must be divisible by 2² × 3 = 12.",
+            "Check that nothing larger is forced: n = 12 works (144 = 72 × 2), so no larger number must divide n."
+          ],
+          "answer": "12"
+        }
+      ],
+      "questions": [
+        {
+          "id": "Q2-01",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "easy",
+          "prompt": "Which of the following is a prime number?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "51"
+            },
+            {
+              "id": "B",
+              "text": "57"
+            },
+            {
+              "id": "C",
+              "text": "87"
+            },
+            {
+              "id": "D",
+              "text": "91"
+            },
+            {
+              "id": "E",
+              "text": "97"
+            }
+          ],
+          "answer": "E",
+          "explanation": "51 = 3 × 17, 57 = 3 × 19, 87 = 3 × 29, 91 = 7 × 13. 97 is not divisible by 2, 3, 5 or 7, so it is prime."
+        },
+        {
+          "id": "Q2-02",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "easy",
+          "prompt": "What is the greatest common divisor of 84 and 120?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "4"
+            },
+            {
+              "id": "B",
+              "text": "6"
+            },
+            {
+              "id": "C",
+              "text": "12"
+            },
+            {
+              "id": "D",
+              "text": "24"
+            },
+            {
+              "id": "E",
+              "text": "28"
+            }
+          ],
+          "answer": "C",
+          "explanation": "84 = 2² × 3 × 7, 120 = 2³ × 3 × 5. Shared primes at lowest powers: 2² × 3 = 12."
+        },
+        {
+          "id": "Q2-03",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "easy",
+          "prompt": "What is the least common multiple of 12, 18 and 30?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "180"
+            },
+            {
+              "id": "B",
+              "text": "360"
+            },
+            {
+              "id": "C",
+              "text": "540"
+            },
+            {
+              "id": "D",
+              "text": "720"
+            },
+            {
+              "id": "E",
+              "text": "6,480"
+            }
+          ],
+          "answer": "A",
+          "explanation": "12 = 2² × 3, 18 = 2 × 3², 30 = 2 × 3 × 5. Highest powers: 2² × 3² × 5 = 180. 6,480 is the product, a common trap."
+        },
+        {
+          "id": "Q2-04",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "easy",
+          "prompt": "How many positive factors does 180 have?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "9"
+            },
+            {
+              "id": "B",
+              "text": "12"
+            },
+            {
+              "id": "C",
+              "text": "15"
+            },
+            {
+              "id": "D",
+              "text": "18"
+            },
+            {
+              "id": "E",
+              "text": "24"
+            }
+          ],
+          "answer": "D",
+          "explanation": "180 = 2² × 3² × 5. (2 + 1)(2 + 1)(1 + 1) = 18."
+        },
+        {
+          "id": "Q2-05",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "medium",
+          "prompt": "How many zeros are at the end of 30! (30 factorial)?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "6"
+            },
+            {
+              "id": "B",
+              "text": "7"
+            },
+            {
+              "id": "C",
+              "text": "8"
+            },
+            {
+              "id": "D",
+              "text": "10"
+            },
+            {
+              "id": "E",
+              "text": "12"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Each zero needs a 2 × 5, and 5s are scarcer. ⌊30/5⌋ = 6, plus ⌊30/25⌋ = 1 extra (25 contributes two 5s). Total 7."
+        },
+        {
+          "id": "Q2-06",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "medium",
+          "prompt": "What is the smallest positive integer k such that 540k is a perfect square?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "3"
+            },
+            {
+              "id": "B",
+              "text": "5"
+            },
+            {
+              "id": "C",
+              "text": "10"
+            },
+            {
+              "id": "D",
+              "text": "15"
+            },
+            {
+              "id": "E",
+              "text": "30"
+            }
+          ],
+          "answer": "D",
+          "explanation": "540 = 2² × 3³ × 5. A perfect square needs even exponents: one more 3 and one more 5. k = 3 × 5 = 15."
+        },
+        {
+          "id": "Q2-07",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "medium",
+          "prompt": "If p is a prime number greater than 3, what is the remainder when p² is divided by 12?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "0"
+            },
+            {
+              "id": "B",
+              "text": "1"
+            },
+            {
+              "id": "C",
+              "text": "3"
+            },
+            {
+              "id": "D",
+              "text": "5"
+            },
+            {
+              "id": "E",
+              "text": "It cannot be determined"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Test: 5² = 25 = 2 × 12 + 1; 7² = 49 = 4 × 12 + 1; 11² = 121 = 10 × 12 + 1. Why: p is odd and not a multiple of 3, so p² − 1 = (p − 1)(p + 1) is divisible by 8 and by 3, hence by 24."
+        },
+        {
+          "id": "Q2-08",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "medium",
+          "prompt": "If n is a positive integer and n³ is divisible by 360, what is the smallest possible value of n?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "6"
+            },
+            {
+              "id": "B",
+              "text": "15"
+            },
+            {
+              "id": "C",
+              "text": "30"
+            },
+            {
+              "id": "D",
+              "text": "60"
+            },
+            {
+              "id": "E",
+              "text": "360"
+            }
+          ],
+          "answer": "C",
+          "explanation": "360 = 2³ × 3² × 5. n³ needs 2³ → n needs 2¹; 3² → n needs 3¹ (rounded up from 2/3); 5¹ → n needs 5¹. Smallest n = 2 × 3 × 5 = 30. Check: 30³ = 27,000 = 360 × 75."
+        },
+        {
+          "id": "Q2-09",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "hard",
+          "prompt": "How many integers from 1 to 100, inclusive, are divisible by 4 or by 6?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "25"
+            },
+            {
+              "id": "B",
+              "text": "33"
+            },
+            {
+              "id": "C",
+              "text": "37"
+            },
+            {
+              "id": "D",
+              "text": "41"
+            },
+            {
+              "id": "E",
+              "text": "50"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Multiples of 4: 25. Multiples of 6: 16. Both (multiples of LCM 12): 8. 25 + 16 − 8 = 33. Trap: 41 forgets to subtract the overlap."
+        },
+        {
+          "id": "Q2-10",
+          "unitId": "Q2",
+          "section": "Quant",
+          "type": "Problem Solving",
+          "topic": "number properties",
+          "difficulty": "hard",
+          "prompt": "The product of two positive integers is 2⁵ × 3³, and their greatest common divisor is 2² × 3. What is their least common multiple?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "24"
+            },
+            {
+              "id": "B",
+              "text": "36"
+            },
+            {
+              "id": "C",
+              "text": "54"
+            },
+            {
+              "id": "D",
+              "text": "72"
+            },
+            {
+              "id": "E",
+              "text": "144"
+            }
+          ],
+          "answer": "D",
+          "explanation": "GCD × LCM = product, so LCM = (2⁵ × 3³) / (2² × 3) = 2³ × 3² = 72. Example pair: 12 and 72."
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "order": 4,
+      "section": "Data Insights",
+      "title": "Data Sufficiency Method",
+      "goal": "A fixed 4-step routine for every Data Sufficiency question",
+      "status": "coming"
+    },
+    {
+      "id": "V2",
+      "order": 5,
+      "section": "Verbal",
+      "title": "Assumption Questions",
+      "goal": "Find the unstated premise the argument needs, and test it with the negation technique",
+      "status": "coming"
+    },
+    {
+      "id": "Q3",
+      "order": 6,
+      "section": "Quant",
+      "title": "Remainders, Odd/Even & Units Digits",
+      "goal": "Remainder algebra, parity rules, and units-digit cycles",
+      "status": "coming"
+    },
+    {
+      "id": "D2",
+      "order": 7,
+      "section": "Data Insights",
+      "title": "Data Sufficiency Traps",
+      "goal": "Yes/no questions, hidden constraints, and the 'C trap'",
+      "status": "coming"
+    },
+    {
+      "id": "V3",
+      "order": 8,
+      "section": "Verbal",
+      "title": "Strengthen & Weaken",
+      "goal": "Attack or support the gap, not the premises",
+      "status": "coming"
+    },
+    {
+      "id": "Q4",
+      "order": 9,
+      "section": "Quant",
+      "title": "Exponents & Roots",
+      "goal": "Exponent rules, common bases, simplifying roots",
+      "status": "coming"
+    },
+    {
+      "id": "Q5",
+      "order": 10,
+      "section": "Quant",
+      "title": "Linear Equations & Systems",
+      "goal": "Translate words to equations; solve and spot dependent systems",
+      "status": "coming"
+    },
+    {
+      "id": "V4",
+      "order": 11,
+      "section": "Verbal",
+      "title": "Evaluate & Flaw",
+      "goal": "Name the reasoning error; choose the question that would decide the argument",
+      "status": "coming"
+    },
+    {
+      "id": "Q6",
+      "order": 12,
+      "section": "Quant",
+      "title": "Quadratics & Factoring",
+      "goal": "Factor fast, use special products, reason about roots",
+      "status": "coming"
+    },
+    {
+      "id": "Q7",
+      "order": 13,
+      "section": "Quant",
+      "title": "Inequalities & Absolute Value",
+      "goal": "Sign rules, flipping inequalities, distance meaning of |x - a|",
+      "status": "coming"
+    },
+    {
+      "id": "V5",
+      "order": 14,
+      "section": "Verbal",
+      "title": "Inference",
+      "goal": "Choose only what must be true; reject the plausible-but-unproven",
+      "status": "coming"
+    },
+    {
+      "id": "Q8",
+      "order": 15,
+      "section": "Quant",
+      "title": "Percents, Ratios & Mixtures",
+      "goal": "Percent change chains, ratio multipliers, weighted averages",
+      "status": "coming"
+    },
+    {
+      "id": "D3",
+      "order": 16,
+      "section": "Data Insights",
+      "title": "Table Analysis",
+      "goal": "Sort and scan tables to answer three-statement questions",
+      "status": "coming"
+    },
+    {
+      "id": "Q9",
+      "order": 17,
+      "section": "Quant",
+      "title": "Rates & Work",
+      "goal": "Rate tables, combined work, relative speed",
+      "status": "coming"
+    },
+    {
+      "id": "V6",
+      "order": 18,
+      "section": "Verbal",
+      "title": "Explain the Paradox & Role Questions",
+      "goal": "Resolve apparent contradictions; name the role of a bolded statement",
+      "status": "coming"
+    },
+    {
+      "id": "D4",
+      "order": 19,
+      "section": "Data Insights",
+      "title": "Graphics Interpretation",
+      "goal": "Read charts precisely and fill in blanks",
+      "status": "coming"
+    },
+    {
+      "id": "Q10",
+      "order": 20,
+      "section": "Quant",
+      "title": "Statistics",
+      "goal": "Mean, median, range, standard deviation concepts",
+      "status": "coming"
+    },
+    {
+      "id": "V7",
+      "order": 21,
+      "section": "Verbal",
+      "title": "Reading Comprehension: Mapping & Main Idea",
+      "goal": "Map a passage in one read; answer primary-purpose questions",
+      "status": "coming"
+    },
+    {
+      "id": "Q11",
+      "order": 22,
+      "section": "Quant",
+      "title": "Counting",
+      "goal": "Slot method, permutations, combinations, restrictions",
+      "status": "coming"
+    },
+    {
+      "id": "Q12",
+      "order": 23,
+      "section": "Quant",
+      "title": "Probability",
+      "goal": "AND/OR rules, complements, without-replacement problems",
+      "status": "coming"
+    },
+    {
+      "id": "V8",
+      "order": 24,
+      "section": "Verbal",
+      "title": "Reading Comprehension: Detail, Inference & Function",
+      "goal": "Answer from the map; prove every answer from the text",
+      "status": "coming"
+    },
+    {
+      "id": "D5",
+      "order": 25,
+      "section": "Data Insights",
+      "title": "Two-Part Analysis",
+      "goal": "Solve linked two-column questions, quantitative and verbal",
+      "status": "coming"
+    },
+    {
+      "id": "Q13",
+      "order": 26,
+      "section": "Quant",
+      "title": "Sequences & Functions",
+      "goal": "Recursive sequences, patterns, function notation",
+      "status": "coming"
+    },
+    {
+      "id": "D6",
+      "order": 27,
+      "section": "Data Insights",
+      "title": "Multi-Source Reasoning",
+      "goal": "Combine emails, tables and notes to answer questions",
+      "status": "coming"
+    }
+  ]
+}

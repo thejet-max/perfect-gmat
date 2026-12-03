@@ -118,3 +118,20 @@ export async function createCardsBulk(inputs: NewCardInput[]): Promise<void> {
     await createCard(input)
   }
 }
+
+/**
+ * Cards whose most recent grading was a miss — across every deck, so you can
+ * study just your weak spots regardless of which deck they came from.
+ * `lastResult` defaults to 'wrong' as a placeholder on a freshly created
+ * card that's never actually been graded, so that alone isn't "missed" —
+ * `updatedAt !== createdAt` confirms advanceReviewItem has actually run.
+ */
+export async function getMissedCards(): Promise<Card[]> {
+  const items = await db.reviewItems
+    .where('kind')
+    .equals('card')
+    .and((r) => r.lastResult === 'wrong' && r.updatedAt !== r.createdAt)
+    .toArray()
+  const cards = await Promise.all(items.map((i) => db.cards.get(i.attemptId)))
+  return cards.filter((c): c is Card => !!c)
+}

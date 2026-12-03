@@ -10,12 +10,15 @@ import {
   deckExists,
   getCardsInDeck,
   getCardReviewItemId,
+  getMissedCards,
   type DueCardEntry,
 } from '../lib/cards'
 import { STARTER_DECKS } from '../lib/starterDecks'
+import { shuffle } from '../logic/shuffle'
 import { useSession } from '../lib/useSession'
 import { todayYmd } from '../lib/time'
 import { QuestionCard } from '../components/QuestionCard'
+import { FlashCard } from '../components/FlashCard'
 import type { Card } from '../db/types'
 
 type Task = { type: 'question'; entry: DueReviewEntry } | { type: 'card'; entry: DueCardEntry }
@@ -47,7 +50,7 @@ export function Review() {
   const [checked, setChecked] = useState(false)
   const [revealed, setRevealed] = useState(false)
   const [showNewCard, setShowNewCard] = useState(false)
-  const [studyingDeck, setStudyingDeck] = useState<string | null>(null)
+  const [studySession, setStudySession] = useState<{ title: string; cards: Card[] } | null>(null)
   const startRef = useRef(Date.now())
 
   useEffect(() => {
@@ -57,8 +60,14 @@ export function Review() {
     startRef.current = Date.now()
   }, [currentKey])
 
-  if (studyingDeck) {
-    return <StudyDeckSession deck={studyingDeck} onDone={() => setStudyingDeck(null)} />
+  if (studySession) {
+    return (
+      <StudySession
+        title={studySession.title}
+        cards={studySession.cards}
+        onDone={() => setStudySession(null)}
+      />
+    )
   }
 
   if (tasks === undefined) return null
@@ -73,7 +82,7 @@ export function Review() {
             All caught up — nothing due today.
           </p>
         </div>
-        <StudyDecks onStudy={setStudyingDeck} />
+        <StudyDecks onStudy={(title, cards) => setStudySession({ title, cards })} />
         <NewCardToggle show={showNewCard} onToggle={setShowNewCard} />
       </div>
     )
@@ -106,7 +115,7 @@ export function Review() {
 
       <div className="mt-5">
         {task.type === 'card' ? (
-          <CardFlip
+          <FlashCard
             card={task.entry.card}
             deckLabel={task.entry.card.deck}
             revealed={revealed}
@@ -141,7 +150,7 @@ export function Review() {
         )}
       </div>
 
-      <StudyDecks onStudy={setStudyingDeck} />
+      <StudyDecks onStudy={(title, cards) => setStudySession({ title, cards })} />
       <NewCardToggle show={showNewCard} onToggle={setShowNewCard} />
     </div>
   )
@@ -288,65 +297,9 @@ function LoggedReminderCard({
   )
 }
 
-function CardFlip({
-  card,
-  deckLabel,
-  revealed,
-  onReveal,
-  onAnswer,
-}: {
-  card: Card
-  deckLabel: string
-  revealed: boolean
-  onReveal: () => void
-  onAnswer: (result: 'hit' | 'miss') => void
-}) {
-  return (
-    <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
-      <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{deckLabel}</div>
-      <p className="mt-2 whitespace-pre-line text-base leading-relaxed">{card.front}</p>
-      {revealed && (
-        <p className="mt-3 whitespace-pre-line rounded-xl bg-neutral-100 px-3 py-2 text-sm dark:bg-neutral-900">
-          {card.back}
-        </p>
-      )}
-      <div className="mt-5 flex flex-col gap-2">
-        {!revealed ? (
-          <button
-            type="button"
-            onClick={onReveal}
-            className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
-            style={{ minHeight: 44 }}
-          >
-            Show answer
-          </button>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => onAnswer('hit')}
-              className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
-              style={{ minHeight: 44 }}
-            >
-              Got it
-            </button>
-            <button
-              type="button"
-              onClick={() => onAnswer('miss')}
-              className="w-full rounded-xl border border-neutral-300 py-2.5 text-sm font-medium text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
-              style={{ minHeight: 44 }}
-            >
-              Missed it
-            </button>
-          </>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function StudyDecks({ onStudy }: { onStudy: (deck: string) => void }) {
+function StudyDecks({ onStudy }: { onStudy: (title: string, cards: Card[]) => void }) {
   const decks = useLiveQuery(() => listDecks(), [])
+  const missedCards = useLiveQuery(() => getMissedCards(), [])
   const missingStarters = useLiveQuery(async () => {
     const missing: typeof STARTER_DECKS = []
     for (const starter of STARTER_DECKS) {
@@ -355,24 +308,65 @@ function StudyDecks({ onStudy }: { onStudy: (deck: string) => void }) {
     return missing
   }, [])
   const [addingName, setAddingName] = useState<string | null>(null)
+  const [shuffleOn, setShuffleOn] = useState(false)
+
+  function order(cards: Card[]): Card[] {
+    return shuffleOn ? shuffle(cards) : cards
+  }
+
+  async function startDeck(deckName: string) {
+    onStudy(deckName, order(await getCardsInDeck(deckName)))
+  }
+
+  function startMissed() {
+    if (missedCards) onStudy('Missed cards', order(missedCards))
+  }
 
   async function addStarterDeck(starter: (typeof STARTER_DECKS)[number]) {
     setAddingName(starter.name)
     await createCardsBulk(starter.cards.map((c) => ({ ...c, deck: starter.name })))
+    const freshCards = await getCardsInDeck(starter.name)
     setAddingName(null)
-    onStudy(starter.name) // jump straight into studying it — that's the point
+    onStudy(starter.name, order(freshCards)) // jump straight into studying it — that's the point
   }
 
-  const hasAnything = (decks && decks.length > 0) || (missingStarters && missingStarters.length > 0)
+  const hasAnything =
+    (decks && decks.length > 0) ||
+    (missingStarters && missingStarters.length > 0) ||
+    (missedCards && missedCards.length > 0)
   if (!hasAnything) return null
 
   return (
     <div className="mt-6">
-      <h2 className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">Study a deck</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">Study a deck</h2>
+        <label className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+          <input
+            type="checkbox"
+            checked={shuffleOn}
+            onChange={(e) => setShuffleOn(e.target.checked)}
+            className="h-4 w-4"
+          />
+          Shuffle
+        </label>
+      </div>
       <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
         Not gated by the daily due date — study any deck whenever you want. Answers still advance
         each card's normal review schedule.
       </p>
+
+      {missedCards && missedCards.length > 0 && (
+        <button
+          type="button"
+          onClick={startMissed}
+          className="mt-2 flex min-h-[52px] w-full items-center justify-between rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-left dark:border-amber-900 dark:bg-amber-950"
+        >
+          <span className="font-medium text-amber-800 dark:text-amber-300">⚠️ Missed cards</span>
+          <span className="text-xs text-amber-700 dark:text-amber-400">
+            {missedCards.length} {missedCards.length === 1 ? 'card' : 'cards'}
+          </span>
+        </button>
+      )}
 
       {decks && decks.length > 0 && (
         <ul className="mt-2 flex flex-col gap-2">
@@ -380,7 +374,7 @@ function StudyDecks({ onStudy }: { onStudy: (deck: string) => void }) {
             <li key={d.deck}>
               <button
                 type="button"
-                onClick={() => onStudy(d.deck)}
+                onClick={() => void startDeck(d.deck)}
                 className="flex min-h-[52px] w-full items-center justify-between rounded-2xl border border-neutral-200 px-4 py-3 text-left dark:border-neutral-800"
               >
                 <span className="font-medium">{d.deck}</span>
@@ -415,37 +409,49 @@ function StudyDecks({ onStudy }: { onStudy: (deck: string) => void }) {
   )
 }
 
-function StudyDeckSession({ deck, onDone }: { deck: string; onDone: () => void }) {
-  const entries = useLiveQuery(async () => {
-    const cards = await getCardsInDeck(deck)
-    const withItems = await Promise.all(
-      cards.map(async (card) => ({ card, reviewItemId: await getCardReviewItemId(card.id) })),
-    )
-    return withItems.filter((e): e is { card: Card; reviewItemId: string } => !!e.reviewItemId)
-  }, [deck])
-
+/**
+ * A study pass over a fixed, already-resolved list of cards (a deck, the
+ * missed-cards view, or a "study missed again" retry) — resolved once by
+ * the caller, not a live query, so the order stays stable while you're
+ * mid-pass even though grading mutates reviewItems under the hood.
+ */
+function StudySession({
+  title,
+  cards,
+  onDone,
+}: {
+  title: string
+  cards: Card[]
+  onDone: () => void
+}) {
+  const [activeTitle, setActiveTitle] = useState(title)
+  const [activeCards, setActiveCards] = useState(cards)
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [tally, setTally] = useState({ hit: 0, miss: 0 })
+  const [missed, setMissed] = useState<Card[]>([])
 
-  if (entries === undefined) return null
-
-  if (entries.length === 0) {
+  if (activeCards.length === 0) {
     return (
       <div className="px-4 pt-6">
-        <button
-          type="button"
-          onClick={onDone}
-          className="text-sm text-indigo-600 dark:text-indigo-400"
-        >
+        <button type="button" onClick={onDone} className="text-sm text-indigo-600 dark:text-indigo-400">
           ← Review
         </button>
-        <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">This deck has no cards.</p>
+        <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">No cards to study.</p>
       </div>
     )
   }
 
-  if (index >= entries.length) {
+  function studyAgain(nextTitle: string, nextCards: Card[]) {
+    setActiveTitle(nextTitle)
+    setActiveCards(nextCards)
+    setIndex(0)
+    setRevealed(false)
+    setTally({ hit: 0, miss: 0 })
+    setMissed([])
+  }
+
+  if (index >= activeCards.length) {
     return (
       <div className="px-4 pt-6">
         <div className="rounded-2xl border border-neutral-200 p-5 text-center dark:border-neutral-800">
@@ -456,24 +462,42 @@ function StudyDeckSession({ deck, onDone }: { deck: string; onDone: () => void }
           <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
             Studying ahead of schedule still moves each card along its review ladder.
           </p>
-          <button
-            type="button"
-            onClick={onDone}
-            className="mt-5 w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
-            style={{ minHeight: 44 }}
-          >
-            Done
-          </button>
+          <div className="mt-5 flex flex-col gap-2">
+            {missed.length > 0 && (
+              <button
+                type="button"
+                onClick={() => studyAgain(`${activeTitle} — missed`, missed)}
+                className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
+                style={{ minHeight: 44 }}
+              >
+                Study missed again ({missed.length})
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onDone}
+              className={
+                missed.length > 0
+                  ? 'w-full rounded-xl py-2.5 text-sm font-medium text-neutral-500 dark:text-neutral-400'
+                  : 'w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white'
+              }
+              style={{ minHeight: 44 }}
+            >
+              Done
+            </button>
+          </div>
         </div>
       </div>
     )
   }
 
-  const { card, reviewItemId } = entries[index]
+  const card = activeCards[index]
 
   async function handleAnswer(result: 'hit' | 'miss') {
-    await recordCardOutcome(reviewItemId, result)
+    const reviewItemId = await getCardReviewItemId(card.id)
+    if (reviewItemId) await recordCardOutcome(reviewItemId, result)
     setTally((t) => (result === 'hit' ? { ...t, hit: t.hit + 1 } : { ...t, miss: t.miss + 1 }))
+    if (result === 'miss') setMissed((m) => [...m, card])
     setRevealed(false)
     setIndex((i) => i + 1)
   }
@@ -483,14 +507,14 @@ function StudyDeckSession({ deck, onDone }: { deck: string; onDone: () => void }
       <button type="button" onClick={onDone} className="text-sm text-indigo-600 dark:text-indigo-400">
         ← Review
       </button>
-      <h1 className="mt-1 text-xl font-bold">{deck}</h1>
+      <h1 className="mt-1 text-xl font-bold">{activeTitle}</h1>
       <p className="text-sm text-neutral-500 dark:text-neutral-400">
-        Card {index + 1} of {entries.length}
+        Card {index + 1} of {activeCards.length}
       </p>
       <div className="mt-4">
-        <CardFlip
+        <FlashCard
           card={card}
-          deckLabel={deck}
+          deckLabel={activeTitle}
           revealed={revealed}
           onReveal={() => setRevealed(true)}
           onAnswer={(result) => void handleAnswer(result)}

@@ -4,37 +4,38 @@ import type { Card } from '../db/types'
 interface Props {
   card: Card
   deckLabel: string
-  revealed: boolean
-  onReveal: () => void
+  /** Draw a second card peeking out from behind, hinting there's more to come. */
+  peek?: boolean
   onAnswer: (result: 'hit' | 'miss') => void
 }
 
-const SWIPE_THRESHOLD = 90 // px drag distance that commits the swipe
-const MAX_ROTATE = 10 // degrees of tilt at a full-width drag
+const SWIPE_THRESHOLD = 90 // px of horizontal drag that commits the swipe
+const TAP_SLOP = 8 // px of movement still counted as a tap, not a drag
+const MAX_ROTATE = 12 // degrees of tilt at a full drag
 const FLY_OUT_DISTANCE = 700
 const FLY_OUT_MS = 180
 
 /**
- * A flashcard you can grade by dragging — right for "got it", left for
- * "missed it" — once it's flipped. Pointer events cover touch, mouse and
- * pen in one handler, so this works the same on an iPhone and in a desktop
- * browser. Tapping the explicit buttons still works too; the swipe is an
- * addition, not the only way in.
+ * A Quizlet-style flashcard. Tap the card to flip it over; drag the card
+ * itself right for "got it" or left for "missed" — from either side, no need
+ * to flip first. The card follows your finger, tints green/orange as you
+ * approach the threshold, and flies off when released past it. The buttons
+ * underneath do the same thing for one-handed or mouse-less use.
+ *
+ * Pointer events cover touch, mouse and pen in one handler. Gesture state
+ * lives in refs (not React state) because a fast pointermove can arrive
+ * before the render that would make state visible.
  */
-export function FlashCard({ card, deckLabel, revealed, onReveal, onAnswer }: Props) {
+export function FlashCard({ card, deckLabel, peek = false, onAnswer }: Props) {
+  const [flipped, setFlipped] = useState(false)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [flyDirection, setFlyDirection] = useState<'hit' | 'miss' | null>(null)
-  const startXRef = useRef(0)
   const pointerIdRef = useRef<number | null>(null)
+  const startXRef = useRef(0)
+  const startYRef = useRef(0)
+  const dragXRef = useRef(0)
   const flyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  // Fresh card: reset any leftover drag/fly state from the previous card.
-  useEffect(() => {
-    setDragX(0)
-    setDragging(false)
-    setFlyDirection(null)
-  }, [card.id])
 
   useEffect(() => {
     return () => {
@@ -42,33 +43,30 @@ export function FlashCard({ card, deckLabel, revealed, onReveal, onAnswer }: Pro
     }
   }, [])
 
+  function updateDrag(x: number) {
+    dragXRef.current = x
+    setDragX(x)
+  }
+
   function handlePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!revealed || flyDirection) return
-    // A pointerdown that starts on (or inside) one of the Got it/Missed it
-    // buttons bubbles up here too. Capturing the pointer on this root div in
-    // that case breaks the browser's click-event synthesis on the button
-    // underneath — so leave button presses alone and only start a drag when
-    // the gesture begins on the card body itself.
-    if (e.target instanceof HTMLElement && e.target.closest('button')) return
+    if (flyDirection) return
     pointerIdRef.current = e.pointerId
     startXRef.current = e.clientX
+    startYRef.current = e.clientY
     setDragging(true)
     e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   function handlePointerMove(e: ReactPointerEvent<HTMLDivElement>) {
-    // Gate on the ref, not the `dragging` state: the ref updates
-    // synchronously in handlePointerDown, while `dragging` only takes effect
-    // after the next render. On fast input, a pointermove can arrive before
-    // that render happens — checking state here would silently drop it.
     if (pointerIdRef.current !== e.pointerId) return
-    setDragX(e.clientX - startXRef.current)
+    updateDrag(e.clientX - startXRef.current)
   }
 
   function commitSwipe(result: 'hit' | 'miss') {
+    if (flyDirection) return
     setDragging(false)
     setFlyDirection(result)
-    setDragX(result === 'hit' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE)
+    updateDrag(result === 'hit' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE)
     flyTimeoutRef.current = setTimeout(() => onAnswer(result), FLY_OUT_MS)
   }
 
@@ -76,86 +74,136 @@ export function FlashCard({ card, deckLabel, revealed, onReveal, onAnswer }: Pro
     if (pointerIdRef.current !== e.pointerId) return
     pointerIdRef.current = null
     setDragging(false)
-    if (dragX > SWIPE_THRESHOLD) commitSwipe('hit')
-    else if (dragX < -SWIPE_THRESHOLD) commitSwipe('miss')
-    else setDragX(0)
+    const dx = dragXRef.current
+    const dy = e.clientY - startYRef.current
+    // pointercancel means the browser took over (e.g. a vertical scroll) —
+    // never treat that as a tap or a swipe.
+    if (e.type === 'pointercancel') {
+      updateDrag(0)
+      return
+    }
+    if (dx > SWIPE_THRESHOLD) commitSwipe('hit')
+    else if (dx < -SWIPE_THRESHOLD) commitSwipe('miss')
+    else {
+      updateDrag(0)
+      if (Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) setFlipped((f) => !f)
+    }
   }
 
-  const rotate = Math.max(-MAX_ROTATE, Math.min(MAX_ROTATE, dragX / 12))
-  const hitOpacity = Math.min(1, Math.max(0, dragX / SWIPE_THRESHOLD))
-  const missOpacity = Math.min(1, Math.max(0, -dragX / SWIPE_THRESHOLD))
+  const rotate = Math.max(-MAX_ROTATE, Math.min(MAX_ROTATE, dragX / 10))
+  const hitStrength = Math.min(1, Math.max(0, dragX / SWIPE_THRESHOLD))
+  const missStrength = Math.min(1, Math.max(0, -dragX / SWIPE_THRESHOLD))
+
+  const faceClass =
+    'absolute inset-0 flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950'
+  const faceStyle = { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as const
 
   return (
-    <div
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={finishDrag}
-      onPointerCancel={finishDrag}
-      style={{
-        transform: `translateX(${dragX}px) rotate(${rotate}deg)`,
-        transition: dragging ? 'none' : `transform ${flyDirection ? FLY_OUT_MS : 250}ms ease`,
-        touchAction: revealed ? 'pan-y' : 'auto',
-      }}
-      className="relative select-none rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950"
-    >
-      {revealed && (
-        <>
+    <div className="overflow-x-clip">
+      <div className={`relative h-72 ${peek ? 'mb-3' : ''}`}>
+        {peek && (
           <div
-            className="pointer-events-none absolute left-4 top-4 rounded-lg border-2 border-emerald-500 px-2 py-1 text-xs font-bold tracking-wide text-emerald-500"
-            style={{ opacity: hitOpacity }}
-          >
-            GOT IT
-          </div>
-          <div
-            className="pointer-events-none absolute right-4 top-4 rounded-lg border-2 border-red-500 px-2 py-1 text-xs font-bold tracking-wide text-red-500"
-            style={{ opacity: missOpacity }}
-          >
-            MISSED
-          </div>
-        </>
-      )}
-
-      <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{deckLabel}</div>
-      <p className="mt-2 whitespace-pre-line text-base leading-relaxed">{card.front}</p>
-      {revealed && (
-        <p className="mt-3 whitespace-pre-line rounded-xl bg-neutral-100 px-3 py-2 text-sm dark:bg-neutral-900">
-          {card.back}
-        </p>
-      )}
-
-      <div className="mt-5 flex flex-col gap-2">
-        {!revealed ? (
-          <button
-            type="button"
-            onClick={onReveal}
-            className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
-            style={{ minHeight: 44 }}
-          >
-            Show answer
-          </button>
-        ) : (
-          <>
-            <p className="text-center text-xs text-neutral-400 dark:text-neutral-500">
-              Swipe right for got it, left for missed
-            </p>
-            <button
-              type="button"
-              onClick={() => commitSwipe('hit')}
-              className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
-              style={{ minHeight: 44 }}
-            >
-              Got it
-            </button>
-            <button
-              type="button"
-              onClick={() => commitSwipe('miss')}
-              className="w-full rounded-xl border border-neutral-300 py-2.5 text-sm font-medium text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
-              style={{ minHeight: 44 }}
-            >
-              Missed it
-            </button>
-          </>
+            aria-hidden
+            className="absolute inset-0 rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900"
+            style={{ transform: 'translateY(10px) scale(0.95)' }}
+          />
         )}
+
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          role="button"
+          aria-label="Flashcard — tap to flip, swipe right if you got it, left if you missed it"
+          style={{
+            transform: `translateX(${dragX}px) rotate(${rotate}deg)`,
+            transition: dragging ? 'none' : `transform ${flyDirection ? FLY_OUT_MS : 250}ms ease`,
+            touchAction: 'pan-y',
+            perspective: 1000,
+            cursor: 'grab',
+          }}
+          className="absolute inset-0 select-none"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              transformStyle: 'preserve-3d',
+              transition: 'transform 400ms cubic-bezier(0.4, 0, 0.2, 1)',
+              transform: `rotateY(${flipped ? 180 : 0}deg)`,
+            }}
+          >
+            <div className={faceClass} style={faceStyle}>
+              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                {deckLabel}
+              </div>
+              <div className="flex flex-1 items-center justify-center overflow-y-auto py-2">
+                <p className="whitespace-pre-line text-center text-xl font-medium leading-relaxed">
+                  {card.front}
+                </p>
+              </div>
+              <div className="text-center text-xs text-neutral-400 dark:text-neutral-500">
+                Tap to flip
+              </div>
+            </div>
+            <div className={faceClass} style={{ ...faceStyle, transform: 'rotateY(180deg)' }}>
+              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                Answer
+              </div>
+              <div className="flex flex-1 items-center justify-center overflow-y-auto py-2">
+                <p className="whitespace-pre-line text-center text-xl font-medium leading-relaxed">
+                  {card.back}
+                </p>
+              </div>
+              <div className="text-center text-xs text-neutral-400 dark:text-neutral-500">
+                Tap to flip back
+              </div>
+            </div>
+          </div>
+
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20"
+            style={{ opacity: hitStrength, transform: 'translateZ(1px)' }}
+          >
+            <span className="absolute left-4 top-4 rounded-lg border-2 border-emerald-500 px-2 py-1 text-sm font-bold tracking-wide text-emerald-600 dark:text-emerald-400">
+              GOT IT
+            </span>
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-orange-500 bg-orange-500/20"
+            style={{ opacity: missStrength, transform: 'translateZ(1px)' }}
+          >
+            <span className="absolute right-4 top-4 rounded-lg border-2 border-orange-500 px-2 py-1 text-sm font-bold tracking-wide text-orange-600 dark:text-orange-400">
+              MISSED
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-6">
+        <button
+          type="button"
+          onClick={() => commitSwipe('miss')}
+          aria-label="Missed it"
+          className="flex items-center justify-center rounded-full border-2 border-orange-500 text-2xl text-orange-600 dark:text-orange-400"
+          style={{ width: 56, height: 56 }}
+        >
+          ✕
+        </button>
+        <p className="max-w-[10rem] text-center text-xs text-neutral-400 dark:text-neutral-500">
+          Swipe the card right if you got it, left if you missed it
+        </p>
+        <button
+          type="button"
+          onClick={() => commitSwipe('hit')}
+          aria-label="Got it"
+          className="flex items-center justify-center rounded-full border-2 border-emerald-500 text-2xl text-emerald-600 dark:text-emerald-400"
+          style={{ width: 56, height: 56 }}
+        >
+          ✓
+        </button>
       </div>
     </div>
   )

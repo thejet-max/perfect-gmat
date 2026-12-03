@@ -48,7 +48,6 @@ export function Review() {
 
   const [selected, setSelected] = useState<string | null>(null)
   const [checked, setChecked] = useState(false)
-  const [revealed, setRevealed] = useState(false)
   const [showNewCard, setShowNewCard] = useState(false)
   const [studySession, setStudySession] = useState<{ title: string; cards: Card[] } | null>(null)
   const startRef = useRef(Date.now())
@@ -56,7 +55,6 @@ export function Review() {
   useEffect(() => {
     setSelected(null)
     setChecked(false)
-    setRevealed(false)
     startRef.current = Date.now()
   }, [currentKey])
 
@@ -116,10 +114,10 @@ export function Review() {
       <div className="mt-5">
         {task.type === 'card' ? (
           <FlashCard
+            key={task.entry.item.id}
             card={task.entry.card}
             deckLabel={task.entry.card.deck}
-            revealed={revealed}
-            onReveal={() => setRevealed(true)}
+            peek={tasks.length > 1}
             onAnswer={(result) => void handleCardPrimary(task.entry, result)}
           />
         ) : task.entry.question ? (
@@ -427,7 +425,6 @@ function StudySession({
   const [activeTitle, setActiveTitle] = useState(title)
   const [activeCards, setActiveCards] = useState(cards)
   const [index, setIndex] = useState(0)
-  const [revealed, setRevealed] = useState(false)
   const [tally, setTally] = useState({ hit: 0, miss: 0 })
   const [missed, setMissed] = useState<Card[]>([])
 
@@ -446,7 +443,6 @@ function StudySession({
     setActiveTitle(nextTitle)
     setActiveCards(nextCards)
     setIndex(0)
-    setRevealed(false)
     setTally({ hit: 0, miss: 0 })
     setMissed([])
   }
@@ -498,7 +494,6 @@ function StudySession({
     if (reviewItemId) await recordCardOutcome(reviewItemId, result)
     setTally((t) => (result === 'hit' ? { ...t, hit: t.hit + 1 } : { ...t, miss: t.miss + 1 }))
     if (result === 'miss') setMissed((m) => [...m, card])
-    setRevealed(false)
     setIndex((i) => i + 1)
   }
 
@@ -508,15 +503,29 @@ function StudySession({
         ← Review
       </button>
       <h1 className="mt-1 text-xl font-bold">{activeTitle}</h1>
-      <p className="text-sm text-neutral-500 dark:text-neutral-400">
-        Card {index + 1} of {activeCards.length}
-      </p>
+      <div className="mt-3 flex items-center justify-between text-sm font-semibold">
+        <span className="rounded-full border border-orange-500 px-3 py-0.5 text-orange-600 dark:text-orange-400">
+          {tally.miss}
+        </span>
+        <span className="text-neutral-500 dark:text-neutral-400">
+          {index + 1} / {activeCards.length}
+        </span>
+        <span className="rounded-full border border-emerald-500 px-3 py-0.5 text-emerald-600 dark:text-emerald-400">
+          {tally.hit}
+        </span>
+      </div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+        <div
+          className="h-full rounded-full bg-neutral-900 transition-[width] dark:bg-neutral-100"
+          style={{ width: `${(index / activeCards.length) * 100}%` }}
+        />
+      </div>
       <div className="mt-4">
         <FlashCard
+          key={`${activeTitle}-${index}`}
           card={card}
           deckLabel={activeTitle}
-          revealed={revealed}
-          onReveal={() => setRevealed(true)}
+          peek={index + 1 < activeCards.length}
           onAnswer={(result) => void handleAnswer(result)}
         />
       </div>

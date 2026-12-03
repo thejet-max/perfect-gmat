@@ -61,8 +61,12 @@ export async function getDueCards(today: string = todayYmd()): Promise<DueCardEn
   return entries
 }
 
-export async function recordCardOutcome(itemId: string, result: 'hit' | 'miss'): Promise<void> {
-  await advanceReviewItem(itemId, result)
+/** Returns the reviewItem as it was before grading, for undo. */
+export async function recordCardOutcome(
+  itemId: string,
+  result: 'hit' | 'miss',
+): Promise<ReviewItem | undefined> {
+  return advanceReviewItem(itemId, result)
 }
 
 export async function deleteCard(cardId: string): Promise<void> {

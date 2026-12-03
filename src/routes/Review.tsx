@@ -19,7 +19,16 @@ import { useSession } from '../lib/useSession'
 import { todayYmd } from '../lib/time'
 import { QuestionCard } from '../components/QuestionCard'
 import { FlashCard } from '../components/FlashCard'
-import type { Card } from '../db/types'
+import { restoreReviewItem } from '../lib/reviewItems'
+import type { Card, ReviewItem } from '../db/types'
+
+interface StudyStep {
+  result: 'hit' | 'miss'
+  snapshot: ReviewItem | undefined
+}
+
+const undoButtonClass =
+  'rounded-full border border-neutral-300 px-3 text-sm font-medium text-neutral-700 disabled:opacity-30 dark:border-neutral-700 dark:text-neutral-300'
 
 type Task = { type: 'question'; entry: DueReviewEntry } | { type: 'card'; entry: DueCardEntry }
 
@@ -49,6 +58,7 @@ export function Review() {
   const [selected, setSelected] = useState<string | null>(null)
   const [checked, setChecked] = useState(false)
   const [showNewCard, setShowNewCard] = useState(false)
+  const [lastCardSnapshot, setLastCardSnapshot] = useState<ReviewItem | null>(null)
   const [studySession, setStudySession] = useState<{ title: string; cards: Card[] } | null>(null)
   const startRef = useRef(Date.now())
 
@@ -79,6 +89,16 @@ export function Review() {
           <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
             All caught up — nothing due today.
           </p>
+          {lastCardSnapshot && (
+            <button
+              type="button"
+              onClick={() => void handleUndoCard()}
+              className={`mt-3 ${undoButtonClass}`}
+              style={{ minHeight: 44 }}
+            >
+              ↶ Undo last card
+            </button>
+          )}
         </div>
         <StudyDecks onStudy={(title, cards) => setStudySession({ title, cards })} />
         <NewCardToggle show={showNewCard} onToggle={setShowNewCard} />
@@ -87,18 +107,27 @@ export function Review() {
   }
 
   async function handleCardPrimary(entry: DueCardEntry, result: 'hit' | 'miss') {
-    await recordCardOutcome(entry.item.id, result)
+    const snapshot = await recordCardOutcome(entry.item.id, result)
+    setLastCardSnapshot(snapshot ?? null)
+  }
+
+  async function handleUndoCard() {
+    if (!lastCardSnapshot) return
+    await restoreReviewItem(lastCardSnapshot)
+    setLastCardSnapshot(null)
   }
 
   async function handleLoggedPrimary(entry: DueReviewEntry, result: 'hit' | 'miss') {
     if (!sessionId) return
     const seconds = Math.max(1, Math.round((Date.now() - startRef.current) / 1000))
+    setLastCardSnapshot(null)
     await recordReviewAnswer(entry, sessionId, result, seconds)
   }
 
   async function handleQuestionNext(entry: DueReviewEntry, right: boolean) {
     if (!sessionId) return
     const seconds = Math.max(1, Math.round((Date.now() - startRef.current) / 1000))
+    setLastCardSnapshot(null)
     await recordReviewAnswer(entry, sessionId, right ? 'hit' : 'miss', seconds)
   }
 
@@ -112,6 +141,18 @@ export function Review() {
       </p>
 
       <div className="mt-5">
+        {lastCardSnapshot && (
+          <div className="mb-3 flex justify-end">
+            <button
+              type="button"
+              onClick={() => void handleUndoCard()}
+              className={undoButtonClass}
+              style={{ minHeight: 44 }}
+            >
+              ↶ Undo last card
+            </button>
+          </div>
+        )}
         {task.type === 'card' ? (
           <FlashCard
             key={task.entry.item.id}
@@ -427,6 +468,7 @@ function StudySession({
   const [index, setIndex] = useState(0)
   const [tally, setTally] = useState({ hit: 0, miss: 0 })
   const [missed, setMissed] = useState<Card[]>([])
+  const [history, setHistory] = useState<StudyStep[]>([])
 
   if (activeCards.length === 0) {
     return (
@@ -445,6 +487,19 @@ function StudySession({
     setIndex(0)
     setTally({ hit: 0, miss: 0 })
     setMissed([])
+    setHistory([])
+  }
+
+  async function handleUndo() {
+    const last = history[history.length - 1]
+    if (!last) return
+    if (last.snapshot) await restoreReviewItem(last.snapshot)
+    setTally((t) =>
+      last.result === 'hit' ? { ...t, hit: t.hit - 1 } : { ...t, miss: t.miss - 1 },
+    )
+    if (last.result === 'miss') setMissed((m) => m.slice(0, -1))
+    setHistory((h) => h.slice(0, -1))
+    setIndex((i) => i - 1)
   }
 
   if (index >= activeCards.length) {
@@ -471,6 +526,14 @@ function StudySession({
             )}
             <button
               type="button"
+              onClick={() => void handleUndo()}
+              className="w-full rounded-xl border border-neutral-300 py-2.5 text-sm font-medium text-neutral-700 dark:border-neutral-700 dark:text-neutral-300"
+              style={{ minHeight: 44 }}
+            >
+              ↶ Undo last card
+            </button>
+            <button
+              type="button"
               onClick={onDone}
               className={
                 missed.length > 0
@@ -491,7 +554,8 @@ function StudySession({
 
   async function handleAnswer(result: 'hit' | 'miss') {
     const reviewItemId = await getCardReviewItemId(card.id)
-    if (reviewItemId) await recordCardOutcome(reviewItemId, result)
+    const snapshot = reviewItemId ? await recordCardOutcome(reviewItemId, result) : undefined
+    setHistory((h) => [...h, { result, snapshot }])
     setTally((t) => (result === 'hit' ? { ...t, hit: t.hit + 1 } : { ...t, miss: t.miss + 1 }))
     if (result === 'miss') setMissed((m) => [...m, card])
     setIndex((i) => i + 1)
@@ -499,9 +563,20 @@ function StudySession({
 
   return (
     <div className="px-4 pt-6">
-      <button type="button" onClick={onDone} className="text-sm text-indigo-600 dark:text-indigo-400">
-        ← Review
-      </button>
+      <div className="flex items-center justify-between">
+        <button type="button" onClick={onDone} className="text-sm text-indigo-600 dark:text-indigo-400">
+          ← Review
+        </button>
+        <button
+          type="button"
+          onClick={() => void handleUndo()}
+          disabled={history.length === 0}
+          className={undoButtonClass}
+          style={{ minHeight: 44 }}
+        >
+          ↶ Undo
+        </button>
+      </div>
       <h1 className="mt-1 text-xl font-bold">{activeTitle}</h1>
       <div className="mt-3 flex items-center justify-between text-sm font-semibold">
         <span className="rounded-full border border-orange-500 px-3 py-0.5 text-orange-600 dark:text-orange-400">

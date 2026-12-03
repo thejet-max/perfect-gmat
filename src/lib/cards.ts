@@ -79,3 +79,42 @@ export async function deleteCard(cardId: string): Promise<void> {
 export async function listAllCards(): Promise<Card[]> {
   return db.cards.orderBy('createdAt').reverse().toArray()
 }
+
+export interface DeckSummary {
+  deck: string
+  count: number
+}
+
+export async function listDecks(): Promise<DeckSummary[]> {
+  const cards = await db.cards.toArray()
+  const counts = new Map<string, number>()
+  for (const c of cards) counts.set(c.deck, (counts.get(c.deck) ?? 0) + 1)
+  return [...counts.entries()]
+    .map(([deck, count]) => ({ deck, count }))
+    .sort((a, b) => a.deck.localeCompare(b.deck))
+}
+
+export async function deckExists(deck: string): Promise<boolean> {
+  return (await db.cards.where('deck').equals(deck).count()) > 0
+}
+
+/** All cards in a deck, oldest first — unlike getDueCards, not gated by dueDate: for studying ahead of schedule. */
+export async function getCardsInDeck(deck: string): Promise<Card[]> {
+  return db.cards.where('deck').equals(deck).sortBy('createdAt')
+}
+
+/** The reviewItem that tracks one card's ladder position (see createCard's note on the shared id field). */
+export async function getCardReviewItemId(cardId: string): Promise<string | undefined> {
+  const item = await db.reviewItems
+    .where('attemptId')
+    .equals(cardId)
+    .and((r) => r.kind === 'card')
+    .first()
+  return item?.id
+}
+
+export async function createCardsBulk(inputs: NewCardInput[]): Promise<void> {
+  for (const input of inputs) {
+    await createCard(input)
+  }
+}
